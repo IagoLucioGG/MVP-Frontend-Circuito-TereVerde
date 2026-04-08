@@ -4,9 +4,11 @@ Plataforma web para promover o ecoturismo em Teresópolis-RJ, oferecendo informa
 
 ## 👥 Equipe
 
-| Nome Completo | Papel |
-|----------------|-------|
-| Iago Lucio Pereira de Carvalho | Desenvolvedor Front-End |
+| Matrícula | Nome Completo | Papel |
+|-----------|----------------|-------|
+| 6003958 | Iago Lucio Pereira de Carvalho | Desenvolvedor Front-End |
+| 6016858 | Roni Febrone de Almeida | Desenvolvedor Front-End / Apresentação |
+| 6011842 | Lucas Fontela de Souza | Desenvolvedor Front-End |
 
 ## 📋 Situação-Problema Escolhida
 
