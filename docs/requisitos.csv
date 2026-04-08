@@ -1,0 +1,17 @@
+Tipo;Descrição;Prioridade
+Funcional;O visitante deve poder visualizar a página inicial de boas-vindas com destaque dos três parques e atrações principais;Alta
+Funcional;O visitante deve poder acessar informações detalhadas sobre trilhas, cachoeiras e biodiversidade de cada parque;Alta
+Funcional;O visitante deve poder consultar eventos e atividades disponíveis nos parques;Alta
+Funcional;O sistema deve disponibilizar um botão de login para que administradores acessem áreas restritas;Alta
+Funcional;O administrador deve poder gerenciar informações de eventos, disponibilidade e novidades do site;Alta
+Funcional;O administrador deve poder configurar horários de funcionamento e disponibilidade de eventos e temporadas;Média
+Funcional;O visitante deve poder navegar entre as páginas do site de forma fluida através de links funcionais;Alta
+Funcional;O sistema deve validar campos obrigatórios e dados inválidos nos formulários;Média
+Funcional;O sistema deve simular ações como salvar dados, excluir registros e realizar login;Média
+Não Funcional;A interface deve ser amigável e de fácil utilização, permitindo navegação intuitiva;Alta
+Não Funcional;O site deve ser responsivo, adaptando-se a diferentes tamanhos de tela (desktop, tablet e mobile);Alta
+Não Funcional;O sistema deve responder rapidamente, suportando múltiplos usuários simultaneamente;Média
+Não Funcional;O sistema deve garantir a segurança e privacidade dos dados pessoais dos administradores;Alta
+Não Funcional;O site deve funcionar nos principais navegadores (Chrome, Firefox, Edge, Safari);Média
+Não Funcional;O site deve seguir boas práticas de acessibilidade web;Baixa
+Não Funcional;O código deve ser organizado, legível e seguir boas práticas de desenvolvimento;Média
