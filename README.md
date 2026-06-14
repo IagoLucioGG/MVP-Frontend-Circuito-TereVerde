@@ -74,6 +74,8 @@ O MVP consiste em um **website responsivo** com interface amigável composto por
   2. Trilhas e Parques (detalhes das atrações)
   3. Painel Administrativo (login e gestão)
 - **Protótipo interativo (Figma):** [Frontend Circuito Terê Verde — Protótipo](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
+
+- **Design interativo (Figma):** [Frontend Circuito Terê Verde — Design](https://www.figma.com/design/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=0-1&p=f&t=Wc01TYDTBxU3wDkj-0)
 - **Exportações estáticas:** pasta [`docs/prototipos/`](docs/prototipos/)
   - `01-home.png`
   - `02-trilhas-e-parques.png`
@@ -84,6 +86,8 @@ O MVP consiste em um **website responsivo** com interface amigável composto por
 
 - **Responsável pela apresentação:** Roni Febrone de Almeida
 - **Demonstração do protótipo:** [Abrir protótipo no Figma](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
+
+- **Design do protótipo caso não consiga abrir o protótipo direto:** [Abrir design no Figma](https://www.figma.com/design/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=0-1&p=f&t=Wc01TYDTBxU3wDkj-0)
 - **Demonstração do MVP (código):** executar localmente conforme instruções abaixo
 
 ## 🚀 Como Executar Localmente
@@ -147,6 +151,7 @@ MVP-Frontend-Circuito-TereVerde/
 - [Requisitos Funcionais e Não-Funcionais](docs/requisitos.md)
 - [Protótipos das Telas](docs/prototipos/)
 - [Protótipo interativo no Figma](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
+- [Design interativo no Figma](https://www.figma.com/design/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=0-1&p=f&t=Wc01TYDTBxU3wDkj-0)
 
 ## 📝 Licença
 
