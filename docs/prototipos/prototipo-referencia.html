@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuito Terê Verde — Protótipo de Referência</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --verde-escuro: #3e7a2e;
+      --verde-medio: #5da847;
+      --verde-claro: #8cc63f;
+      --verde-bg: #eef7e5;
+      --verde-navbar: #4a8c3a;
+      --branco: #ffffff;
+      --cinza: #666;
+      --texto: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1a2e;
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* Barra de controle do protótipo */
+    .proto-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #16213e;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .proto-bar h1 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .proto-bar p {
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .proto-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .proto-tab {
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .proto-tab:hover { background: rgba(255,255,255,0.1); }
+    .proto-tab.active {
+      background: var(--verde-medio);
+      border-color: var(--verde-medio);
+    }
+
+    .proto-viewport {
+      margin-top: 70px;
+      padding: 2rem 1rem 3rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .device-frame {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--verde-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border: 3px solid #333;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ===== Estilos do app (espelhando o MVP) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--verde-navbar);
+      color: var(--branco);
+    }
+
+    .navbar-brand {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--branco);
+      text-decoration: none;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .navbar-links a {
+      color: var(--branco);
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .navbar-links a.active,
+    .navbar-links a:hover {
+      background: var(--verde-claro);
+      color: var(--verde-escuro);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(62,122,46,0.85), rgba(62,122,46,0.85)),
+                  url('https://images.unsplash.com/photo-1441974231530-c3367d5b904a?w=1200') center/cover;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--branco);
+      padding: 2rem;
+    }
+
+    .hero h2 { font-size: 2rem; margin-bottom: 0.75rem; }
+    .hero p { max-width: 550px; margin: 0 auto 1.25rem; opacity: 0.95; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+
+    h2.section-title {
+      color: var(--verde-escuro);
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid #d4e8c2;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 10px rgba(74,140,58,0.1);
+    }
+
+    .card h3 { color: var(--verde-escuro); margin-bottom: 0.5rem; font-size: 1rem; }
+    .card p { font-size: 0.9rem; color: var(--cinza); line-height: 1.5; }
+    .card-img {
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(135deg, #5da847, #3e7a2e);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+    }
+
+    .card-info { font-size: 0.85rem; margin-top: 0.4rem; }
+    .status-aberto { color: var(--verde-medio); font-weight: bold; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--verde-medio); color: var(--branco); }
+    .btn-primary:hover { background: var(--verde-escuro); }
+    .btn-hero { background: var(--verde-claro); color: var(--verde-escuro); font-weight: bold; }
+
+    .footer {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--verde-navbar);
+      color: var(--branco);
+      font-size: 0.85rem;
+    }
+
+    /* Tela Trilhas */
+    .filtro {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filtro select {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #c5ddb5;
+    }
+
+    .parque-block {
+      background: var(--branco);
+      border-radius: 12px;
+      border: 1px solid #d4e8c2;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .parque-block h3 { color: var(--verde-escuro); margin-bottom: 0.5rem; }
+    .parque-block h4 { color: var(--verde-medio); margin: 1rem 0 0.5rem; font-size: 0.95rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .tag {
+      background: var(--verde-claro);
+      color: var(--verde-escuro);
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* Tela Admin */
+    .login-box {
+      max-width: 420px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--branco);
+      border-radius: 12px;
+      border: 1px solid #d4e8c2;
+      box-shadow: 0 2px 12px rgba(74,140,58,0.1);
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      color: var(--verde-escuro);
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #c5ddb5;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .tabs-admin {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-admin {
+      padding: 0.5rem 1rem;
+      border: 1px solid #d4e8c2;
+      border-radius: 20px;
+      background: var(--branco);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-admin.active {
+      background: var(--verde-medio);
+      color: var(--branco);
+      border-color: var(--verde-medio);
+    }
+
+    .form-section {
+      background: var(--branco);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid #d4e8c2;
+      margin-bottom: 1.5rem;
+    }
+
+    .dica {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--cinza);
+      margin-top: 1rem;
+    }
+
+    .proto-note {
+      background: #fff3cd;
+      border: 1px dashed #e6a817;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: #856404;
+    }
+
+    .proto-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-capture {
+      padding: 0.45rem 1rem;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-capture-primary {
+      background: var(--verde-claro);
+      color: var(--verde-escuro);
+    }
+
+    .btn-capture-primary:hover { background: #a8d86e; }
+
+    .btn-capture-secondary {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .btn-capture-secondary:hover { background: rgba(255,255,255,0.25); }
+
+    .capture-status {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      min-height: 1.2rem;
+    }
+
+    /* Modo captura: esconde controles e deixa só a tela limpa */
+    body.capture-mode .proto-bar { display: none; }
+    body.capture-mode .proto-note { display: none; }
+    body.capture-mode { background: var(--verde-bg); }
+    body.capture-mode .proto-viewport { margin-top: 0; padding: 0; }
+    body.capture-mode .device-frame {
+      max-width: 100%;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    @media print {
+      .proto-bar { display: none !important; }
+      .proto-note { display: none !important; }
+      body { background: white; }
+      .proto-viewport { margin-top: 0; padding: 0; }
+      .device-frame { box-shadow: none; border: none; }
+      .screen { display: none !important; }
+      .screen.active { display: block !important; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 0.5rem; }
+      .proto-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- Controles do protótipo (não entram no Figma) -->
+  <div class="proto-bar">
+    <div>
+      <h1>🎨 Protótipo de Referência — Circuito Terê Verde</h1>
+      <p>Navegue entre as telas e use os botões abaixo para baixar PNGs prontos para o Figma.</p>
+      <p class="capture-status" id="captureStatus"></p>
+    </div>
+    <div class="proto-tabs">
+      <button class="proto-tab active" onclick="showScreen('home')">1. Home</button>
+      <button class="proto-tab" onclick="showScreen('trilhas')">2. Trilhas e Parques</button>
+      <button class="proto-tab" onclick="showScreen('admin-login')">3a. Admin — Login</button>
+      <button class="proto-tab" onclick="showScreen('admin-painel')">3b. Admin — Painel</button>
+    </div>
+    <div class="proto-actions">
+      <button class="btn-capture btn-capture-secondary" id="btnCaptureMode" onclick="toggleCaptureMode()">📷 Modo Captura</button>
+      <button class="btn-capture btn-capture-primary" onclick="downloadCurrentScreen()">⬇️ Baixar PNG desta tela</button>
+      <button class="btn-capture btn-capture-primary" onclick="downloadAllScreens()">⬇️ Baixar todas as telas</button>
+      <button class="btn-capture btn-capture-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+  </div>
+
+  <div class="proto-viewport">
+    <div class="device-frame">
+
+      <!-- ==================== TELA 1: HOME ==================== -->
+      <div id="screen-home" class="screen active">
+        <nav class="navbar">
+          <span class="navbar-brand">🌿 Circuito Terê Verde</span>
+          <div class="navbar-links">
+            <a class="active">Home</a>
+            <a onclick="showScreen('trilhas')">Trilhas e Parques</a>
+            <a onclick="showScreen('admin-login')">Painel Admin</a>
+          </div>
+        </nav>
+
+        <section class="hero">
+          <div>
+            <h2>Bem-vindo ao Circuito Terê Verde</h2>
+            <p>Descubra as belezas naturais de Teresópolis — trilhas, cachoeiras, biodiversidade e muito mais!</p>
+            <button class="btn btn-hero" onclick="showScreen('trilhas')">Explorar Trilhas e Parques</button>
+          </div>
+        </section>
+
+        <div class="container">
+          <div class="proto-note">
+            📌 <strong>Protótipo Tela 1 — Home:</strong> Boas-vindas, destaque dos 3 parques, novidades e eventos.
+          </div>
+
+          <h2 class="section-title">📢 Novidades</h2>
+          <div class="card" style="margin-bottom: 2rem; border-left: 4px solid var(--verde-claro);">
+            <p><strong>Reabertura da Trilha Suspensa</strong></p>
+            <p>A Trilha Suspensa do Parque Nacional da Serra dos Órgãos foi reaberta após manutenção.</p>
+            <p style="font-size:0.85rem;color:var(--verde-escuro);margin-top:0.4rem;">📍 Parque Nacional da Serra dos Órgãos</p>
+          </div>
+
+          <h2 class="section-title">🏞️ Nossos Parques</h2>
+          <div class="cards">
+            <div class="card">
+              <div class="card-img">🏔️</div>
+              <h3>Parque Nacional da Serra dos Órgãos</h3>
+              <p>Famoso pelo Dedo de Deus e trilhas desafiadoras como a Travessia Petrópolis-Teresópolis.</p>
+              <p class="card-info"><strong>Status:</strong> <span class="status-aberto">Aberto</span></p>
+              <button class="btn btn-primary" style="margin-top:0.75rem;" onclick="showScreen('trilhas')">Ver detalhes</button>
+            </div>
+            <div class="card">
+              <div class="card-img">🌲</div>
+              <h3>Parque Estadual dos Três Picos</h3>
+              <p>Maior unidade de conservação do RJ, com rica biodiversidade e o pico mais alto da Serra do Mar.</p>
+              <p class="card-info"><strong>Status:</strong> <span class="status-aberto">Aberto</span></p>
+              <button class="btn btn-primary" style="margin-top:0.75rem;" onclick="showScreen('trilhas')">Ver detalhes</button>
+            </div>
+            <div class="card">
+              <div class="card-img">🌿</div>
+              <h3>Parque Natural Municipal Montanhas de Teresópolis</h3>
+              <p>Trilhas acessíveis, cachoeiras e atividades de educação ambiental.</p>
+              <p class="card-info"><strong>Status:</strong> <span class="status-aberto">Aberto</span></p>
+              <button class="btn btn-primary" style="margin-top:0.75rem;" onclick="showScreen('trilhas')">Ver detalhes</button>
+            </div>
+          </div>
+
+          <h2 class="section-title" style="margin-top:2rem;">📅 Próximos Eventos</h2>
+          <div class="cards">
+            <div class="card">
+              <h3>Caminhada Ecológica Guiada</h3>
+              <p>Trilha guiada com foco em educação ambiental.</p>
+              <p class="card-info"><strong>Data:</strong> 15/07/2025 | <strong>Status:</strong> <span class="status-aberto">Disponível</span></p>
+            </div>
+            <div class="card">
+              <h3>Festival de Montanhismo</h3>
+              <p>Evento anual com escaladas, palestras e atividades ao ar livre.</p>
+              <p class="card-info"><strong>Data:</strong> 22/08/2025 | <strong>Status:</strong> <span class="status-aberto">Disponível</span></p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">🌿 © 2025 Circuito Terê Verde — Teresópolis, RJ. Projeto acadêmico.</footer>
+      </div>
+
+      <!-- ==================== TELA 2: TRILHAS ==================== -->
+      <div id="screen-trilhas" class="screen">
+        <nav class="navbar">
+          <span class="navbar-brand">🌿 Circuito Terê Verde</span>
+          <div class="navbar-links">
+            <a onclick="showScreen('home')">Home</a>
+            <a class="active">Trilhas e Parques</a>
+            <a onclick="showScreen('admin-login')">Painel Admin</a>
+          </div>
+        </nav>
+
+        <div class="container">
+          <div class="proto-note">
+            📌 <strong>Protótipo Tela 2 — Trilhas e Parques:</strong> Detalhes de trilhas, cachoeiras e biodiversidade por parque.
+          </div>
+
+          <h2 class="section-title">🥾 Trilhas e Parques</h2>
+          <p style="color:var(--cinza);margin-bottom:1rem;">Conheça as trilhas, cachoeiras e a biodiversidade dos parques de Teresópolis.</p>
+
+          <div class="filtro">
+            <label>Filtrar por parque:</label>
+            <select><option>Todos os parques</option></select>
+          </div>
+
+          <div class="parque-block">
+            <h3>Parque Nacional da Serra dos Órgãos</h3>
+            <p style="color:var(--cinza);font-size:0.9rem;">Famoso pelo Dedo de Deus, oferece trilhas desafiadoras e paisagens da Mata Atlântica.</p>
+
+            <h4>🥾 Trilhas</h4>
+            <div class="cards">
+              <div class="card">
+                <h3>Travessia Petrópolis-Teresópolis</h3>
+                <p>Uma das trilhas mais famosas do Brasil.</p>
+                <p class="card-info"><strong>Dificuldade:</strong> Difícil | <strong>30 km</strong></p>
+              </div>
+              <div class="card">
+                <h3>Trilha do Dedo de Deus</h3>
+                <p>Trilha até a base do icônico pico rochoso.</p>
+                <p class="card-info"><strong>Dificuldade:</strong> Moderada | <strong>4 km</strong></p>
+              </div>
+            </div>
+
+            <h4>💧 Cachoeiras</h4>
+            <div class="cards">
+              <div class="card"><h3>Poço do Caledônia</h3><p>Piscina natural com águas cristalinas.</p></div>
+              <div class="card"><h3>Cachoeira Véu da Noiva</h3><p>Queda d'água de 20 metros.</p></div>
+            </div>
+
+            <h4>🌱 Biodiversidade</h4>
+            <div class="tags">
+              <span class="tag">Tucano-de-bico-preto</span>
+              <span class="tag">Jaguatirica</span>
+              <span class="tag">Orquídeas</span>
+              <span class="tag">Bromélias</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">🌿 © 2025 Circuito Terê Verde — Teresópolis, RJ. Projeto acadêmico.</footer>
+      </div>
+
+      <!-- ==================== TELA 3a: ADMIN LOGIN ==================== -->
+      <div id="screen-admin-login" class="screen">
+        <nav class="navbar">
+          <span class="navbar-brand">🌿 Circuito Terê Verde</span>
+          <div class="navbar-links">
+            <a onclick="showScreen('home')">Home</a>
+            <a onclick="showScreen('trilhas')">Trilhas e Parques</a>
+            <a class="active">Painel Admin</a>
+          </div>
+        </nav>
+
+        <div class="container">
+          <div class="proto-note">
+            📌 <strong>Protótipo Tela 3 — Painel Admin (Login):</strong> Área restrita para administradores dos parques.
+          </div>
+
+          <div class="login-box">
+            <h2 style="color:var(--verde-escuro);margin-bottom:0.5rem;">🔒 Painel Administrativo</h2>
+            <p style="color:var(--cinza);font-size:0.9rem;">Faça login para acessar a área restrita.</p>
+
+            <form style="margin-top:1.5rem;" onsubmit="event.preventDefault(); showScreen('admin-painel')">
+              <div class="form-group">
+                <label>E-mail *</label>
+                <input type="email" placeholder="admin@tereverde.com" value="admin@tereverde.com">
+              </div>
+              <div class="form-group">
+                <label>Senha *</label>
+                <input type="password" placeholder="Digite sua senha" value="••••••••">
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+            </form>
+            <p class="dica">Dica: use <strong>admin@tereverde.com</strong> / <strong>admin123</strong></p>
+          </div>
+        </div>
+
+        <footer class="footer">🌿 © 2025 Circuito Terê Verde — Teresópolis, RJ. Projeto acadêmico.</footer>
+      </div>
+
+      <!-- ==================== TELA 3b: ADMIN PAINEL ==================== -->
+      <div id="screen-admin-painel" class="screen">
+        <nav class="navbar">
+          <span class="navbar-brand">🌿 Circuito Terê Verde</span>
+          <div class="navbar-links">
+            <a onclick="showScreen('home')">Home</a>
+            <a onclick="showScreen('trilhas')">Trilhas e Parques</a>
+            <a class="active">Painel Admin</a>
+          </div>
+        </nav>
+
+        <div class="container">
+          <div class="proto-note">
+            📌 <strong>Protótipo Tela 3 — Painel Admin (Gestão):</strong> CRUD de eventos, trilhas, novidades e horários.
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <h2 class="section-title" style="margin:0;">📋 Painel Administrativo</h2>
+            <button class="btn" style="background:#c62828;color:white;" onclick="showScreen('admin-login')">Sair</button>
+          </div>
+
+          <div class="tabs-admin">
+            <span class="tab-admin active">📅 Eventos</span>
+            <span class="tab-admin">🥾 Trilhas</span>
+            <span class="tab-admin">📢 Novidades</span>
+            <span class="tab-admin">🕐 Horários</span>
+          </div>
+
+          <div class="form-section">
+            <h3 style="color:var(--verde-escuro);margin-bottom:1rem;">Novo Evento</h3>
+            <div class="form-group">
+              <label>Nome *</label>
+              <input type="text" placeholder="Nome do evento">
+            </div>
+            <div class="form-group">
+              <label>Descrição *</label>
+              <textarea rows="2" placeholder="Descrição do evento"></textarea>
+            </div>
+            <div style="display:flex;gap:1rem;">
+              <div class="form-group" style="flex:1;">
+                <label>Data *</label>
+                <input type="date">
+              </div>
+              <div class="form-group" style="flex:1;">
+                <label>Local *</label>
+                <select><option>Parque Nacional da Serra dos Órgãos</option></select>
+              </div>
+            </div>
+            <button class="btn btn-primary">Salvar</button>
+          </div>
+
+          <h3 style="color:var(--verde-escuro);margin-bottom:0.75rem;">Eventos Cadastrados (3)</h3>
+          <div class="cards">
+            <div class="card">
+              <h3>Caminhada Ecológica Guiada</h3>
+              <p>Trilha guiada com foco em educação ambiental.</p>
+              <p class="card-info"><strong>Status:</strong> <span class="status-aberto">Disponível</span></p>
+              <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+                <button class="btn btn-primary" style="padding:0.4rem 1rem;font-size:0.85rem;">Editar</button>
+                <button class="btn" style="padding:0.4rem 1rem;font-size:0.85rem;background:#c62828;color:white;">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">🌿 © 2025 Circuito Terê Verde — Teresópolis, RJ. Projeto acadêmico.</footer>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    let currentScreen = 'home';
+
+    const screenFiles = {
+      'home': '01-home.png',
+      'trilhas': '02-trilhas-e-parques.png',
+      'admin-login': '03-admin-login.png',
+      'admin-painel': '03-admin-painel.png'
+    };
+
+    function setStatus(msg) {
+      document.getElementById('captureStatus').textContent = msg || '';
+    }
+
+    function showScreen(name) {
+      currentScreen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.proto-tab').forEach(t => t.classList.remove('active'));
+
+      document.getElementById('screen-' + name).classList.add('active');
+
+      const tabMap = {
+        'home': 0,
+        'trilhas': 1,
+        'admin-login': 2,
+        'admin-painel': 3
+      };
+      document.querySelectorAll('.proto-tab')[tabMap[name]].classList.add('active');
+    }
+
+    function toggleCaptureMode() {
+      document.body.classList.toggle('capture-mode');
+      const active = document.body.classList.contains('capture-mode');
+      document.getElementById('btnCaptureMode').textContent = active
+        ? '✕ Sair do Modo Captura'
+        : '📷 Modo Captura';
+      setStatus(active
+        ? 'Modo captura ativo — barra oculta. Use Baixar PNG ou Win+Shift+S.'
+        : '');
+    }
+
+    async function captureActiveScreen(filename) {
+      const screen = document.querySelector('.screen.active');
+      if (!screen) return;
+
+      const wasCaptureMode = document.body.classList.contains('capture-mode');
+      if (!wasCaptureMode) document.body.classList.add('capture-mode');
+
+      await new Promise(r => setTimeout(r, 150));
+
+      const canvas = await html2canvas(screen, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#eef7e5',
+        logging: false
+      });
+
+      if (!wasCaptureMode) document.body.classList.remove('capture-mode');
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function downloadCurrentScreen() {
+      setStatus('Gerando PNG...');
+      try {
+        await captureActiveScreen(screenFiles[currentScreen]);
+        setStatus('Download iniciado: ' + screenFiles[currentScreen]);
+      } catch (e) {
+        setStatus('Erro ao gerar PNG. Tente Modo Captura + Win+Shift+S.');
+      }
+    }
+
+    async function downloadAllScreens() {
+      const screens = Object.keys(screenFiles);
+      setStatus('Gerando ' + screens.length + ' PNGs...');
+      const prev = currentScreen;
+
+      for (let i = 0; i < screens.length; i++) {
+        showScreen(screens[i]);
+        setStatus('Gerando ' + (i + 1) + '/' + screens.length + ': ' + screenFiles[screens[i]]);
+        await captureActiveScreen(screenFiles[screens[i]]);
+        await new Promise(r => setTimeout(r, 600));
+      }
+
+      showScreen(prev);
+      setStatus('Pronto! ' + screens.length + ' arquivos baixados. Mova para docs/prototipos/');
+    }
+  </script>
+</body>
+</html>

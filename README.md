@@ -60,9 +60,11 @@ O MVP consiste em um **website responsivo** com interface amigável composto por
 | Tecnologia | Uso |
 |------------|-----|
 | **Vue.js 3** | Framework JavaScript para construção da interface |
+| **Vue Router** | Navegação entre as telas do MVP |
 | **CSS Puro** | Estilização das páginas |
 | **JavaScript** | Lógica e interatividade do front-end |
 | **Vite** | Ferramenta de build e servidor de desenvolvimento |
+| **Figma** | Prototipação das telas |
 
 ## 🎨 Prototipação
 
@@ -71,13 +73,24 @@ O MVP consiste em um **website responsivo** com interface amigável composto por
   1. Home (página de boas-vindas)
   2. Trilhas e Parques (detalhes das atrações)
   3. Painel Administrativo (login e gestão)
-- **Protótipos:** Disponíveis na pasta [`docs/prototipos/`](docs/prototipos/)
+- **Protótipo interativo (Figma):** [Frontend Circuito Terê Verde — Protótipo](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
+- **Exportações estáticas:** pasta [`docs/prototipos/`](docs/prototipos/)
+  - `01-home.png`
+  - `02-trilhas-e-parques.png`
+  - `03-admin-login.png`
+  - `03-admin-painel.png`
+
+## 🎤 Apresentação Online (Pitch)
+
+- **Responsável pela apresentação:** Roni Febrone de Almeida
+- **Demonstração do protótipo:** [Abrir protótipo no Figma](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
+- **Demonstração do MVP (código):** executar localmente conforme instruções abaixo
 
 ## 🚀 Como Executar Localmente
 
 ```bash
 # Clone o repositório
-git clone https://github.com/SEU_USUARIO/MVP-Frontend-Circuito-TereVerde.git
+git clone https://github.com/IagoLucioGG/MVP-Frontend-Circuito-TereVerde.git
 
 # Acesse a pasta do projeto
 cd MVP-Frontend-Circuito-TereVerde
@@ -91,23 +104,49 @@ npm run dev
 
 O projeto estará disponível em `http://localhost:5173`
 
+### Build de produção
+
+```bash
+npm run build
+npm run preview
+```
+
+### Acesso ao painel administrativo (simulado)
+
+| Campo | Valor |
+|-------|-------|
+| E-mail | `admin@tereverde.com` |
+| Senha | `admin123` |
+
 ## 📁 Estrutura do Projeto
 
 ```
 MVP-Frontend-Circuito-TereVerde/
-├── docs/                      # Documentação do projeto
-│   ├── requisitos.md          # Requisitos funcionais e não-funcionais
-│   ├── requisitos.csv         # Requisitos em formato Excel/CSV
-│   └── prototipos/            # Imagens dos protótipos das telas
-├── src/                       # Código-fonte
-├── README.md                  # Este arquivo
-└── package.json               # Dependências do projeto
+├── docs/
+│   ├── requisitos.md              # Requisitos funcionais e não-funcionais
+│   ├── requisitos.csv             # Requisitos em formato CSV
+│   └── prototipos/                # Exportações e referência de protótipo
+├── public/                        # Imagens e assets estáticos
+├── scripts/
+│   └── capture-prototipos.mjs     # Script para gerar PNGs das telas
+├── src/
+│   ├── views/                     # Telas: Home, Trilhas, Admin
+│   ├── router/                    # Rotas do Vue Router
+│   ├── store/                     # Estado compartilhado (localStorage)
+│   ├── App.vue
+│   ├── main.js
+│   └── style.css
+├── index.html
+├── vite.config.js
+├── package.json
+└── README.md
 ```
 
 ## 📄 Documentação
 
 - [Requisitos Funcionais e Não-Funcionais](docs/requisitos.md)
 - [Protótipos das Telas](docs/prototipos/)
+- [Protótipo interativo no Figma](https://www.figma.com/proto/7QMOANhnE6DLRzo9AoNsNi/Frontend-Circuito-TereVerde?node-id=2-2&p=f&t=2pktqOdHGdOEwfBL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2)
 
 ## 📝 Licença
 
